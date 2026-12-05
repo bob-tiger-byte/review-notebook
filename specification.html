@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>復習ノート | Webアプリ仕様書</title>
+<style>
+:root{color-scheme:light;--ink:#183530;--muted:#495e59;--green:#16634e;--paper:#fff;--line:#d6e5de;--soft:#e9f5ed}*{box-sizing:border-box}body{margin:0;background:#f4f7f3;color:var(--ink);font:16px/1.65 system-ui,sans-serif}main{width:min(1080px,100% - 32px);margin:40px auto 64px}header,section{background:var(--paper);padding:clamp(18px,4vw,38px);border:1px solid var(--line);border-radius:18px;margin-bottom:20px}h1,h2,h3{line-height:1.3;margin-top:0}h1{font-size:clamp(28px,5vw,42px);margin-bottom:10px}p{margin:0 0 12px}a{color:var(--green)}nav{display:flex;flex-wrap:wrap;gap:8px 18px}article{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:24px;padding:22px 0;border-top:1px solid var(--line);break-inside:avoid}.mock{background:#f6faf7;border:2px solid #28463d;border-radius:24px;padding:15px;min-width:0}.mock strong{display:block;font-size:19px;margin:3px 0 10px}.mock small{display:block;color:var(--muted);margin-bottom:8px}.tile,.action,.tab{display:block;border:1px solid var(--line);border-radius:9px;margin:5px 0;padding:7px 9px;background:#fff;overflow-wrap:anywhere}.action{background:var(--green);color:white;text-align:center;font-weight:700}.tab{font-size:12px;text-align:center}.photo{min-height:48px;background:var(--soft);border-style:dashed}.row{display:flex;flex-wrap:wrap;gap:6px}.row .tile{flex:1;text-align:center}.sheet{background:white;padding:12px;border:1px solid var(--line);margin:8px 0;font-size:12px}.sheet p{margin-bottom:8px}.response{border-bottom:1px solid #68877a;height:25px}.muted{color:var(--muted)}dl{margin:0}dt{font-weight:700;margin-top:7px}dd{margin:0 0 4px 0;color:var(--muted)}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;min-width:590px;font-size:14px}th,td{text-align:left;padding:8px 10px;border:1px solid var(--line);vertical-align:top}th{background:var(--soft)}code{overflow-wrap:anywhere}li{margin-bottom:4px}.note{padding:12px 14px;background:var(--soft);border-radius:8px}.badge{display:inline-block;font-size:13px;background:var(--soft);padding:3px 9px;border-radius:10px}@media(max-width:660px){article{grid-template-columns:1fr}.mock{width:min(100%,280px);margin:auto}}@media print{body,header,section{background:white}main{width:100%;margin:0}header,section{padding:12px;border:0}nav{display:none}.scroll{overflow:visible}table{min-width:0}article{grid-template-columns:35% 1fr}.action{color:#123e31;background:white;border-color:#123e31}}
+</style>
+</head>
+<body><main>
+<header>
+<h1>復習ノート Webアプリ仕様書</h1>
+<p>学校や塾で間違えた問題をiPhoneで撮影し、週末にA4で解き直す。算数の類題で、よく間違える単元を繰り返し練習する。</p>
+<nav aria-label="目次"><a href="#design">デザイン</a><a href="#screens">画面とボタン</a><a href="#data">保存データ型</a><a href="#rules">保存・出題ルール</a></nav>
+</header>
+<section id="design">
+<h2>画面デザイン</h2>
+<p>iPhoneの縦画面を基準に、白い背景、濃緑の主ボタン、大きめの文字を使う。ボタンは高さ44px以上を目安にする。未クリア・クリアは文字で表示し、色でも補助する。各モックアップは見た目と配置を示す。</p>
+<p>主要な導線は「ホーム → 登録 → 確認 → 保存」「ホーム → 週次プリント」「ホーム → 今日の復習」。下部ナビの「ホーム」「週次プリント」「復習」は各画面へ直接移動する。「戻る」は直前の画面へ移動し、登録中の変更があれば破棄前に確認する。</p>
+</section>
+<section id="screens">
+<h2>画面イメージとボタン</h2>
+<p class="muted">モックアップの件数・問題は表示例。初回起動時は全教科0件で、サンプル問題の自動登録は行わない。</p>
+<article><div class="mock" aria-label="ホーム画面イメージ"><strong>復習ノート</strong><small>今週登録 3問</small><span class="action">＋ 問題を登録</span><span class="tile">算数　未クリア 2問 ›</span><span class="tile">国語　未クリア 1問 ›</span><span class="tile">理科　0問 ›</span><span class="tile">社会　0問 ›</span><span class="tile">英語　0問 ›</span><span class="tab">ホーム ／ 週次プリント ／ 復習</span></div><div><h3>ホーム</h3><dl><dt>＋ 問題を登録</dt><dd>教科選択と撮影の画面を開く。</dd><dt>算数・国語・理科・社会・英語</dt><dd>選んだ教科の問題一覧を開く。0件の教科でも開ける。</dd><dt>下部ナビ</dt><dd>週次プリントと復習に切り替える。初回は「問題を登録」から始める。</dd></dl></div></article>
+<article><div class="mock" aria-label="撮影・登録画面イメージ"><small>‹ 戻る</small><strong>問題の登録</strong><span class="tile">教科　算数 ▾</span><span class="tile photo">＋ 問題を撮影</span><span class="tile photo">＋ 自分の解答を撮影</span><span class="tile">＋ 模範解答を追加（任意）</span><span class="action">内容を確認</span></div><div><h3>撮影・登録</h3><dl><dt>教科</dt><dd>5教科から1つ選ぶ。一覧から開いた場合は、その教科を初期選択する。</dd><dt>問題を撮影／自分の解答を撮影／模範解答を追加</dt><dd>それぞれ別の画像枠にカメラから撮影、または写真から選択する。撮影キャンセル時は直前の画像を維持する。</dd><dt>内容を確認</dt><dd>教科・問題写真・自分の解答写真がそろうと、確認画面へ進む。模範解答は任意。</dd></dl></div></article>
+<article><div class="mock" aria-label="登録確認画面イメージ"><small>‹ 戻る</small><strong>登録内容を確認</strong><span class="tile photo">問題画像　切り抜く</span><span class="tile photo">解答画像　切り抜く</span><span class="tile">単元　割合 ▾</span><span class="tile">メモ　何を100%とするか</span><span class="action">保存する</span></div><div><h3>登録確認</h3><dl><dt>切り抜く</dt><dd>対象の設問や解答欄だけを選択する。各画像を拡大して確認できる。</dd><dt>単元／メモ</dt><dd>単元の指定と、つまずいた箇所の入力は任意。</dd><dt>保存する</dt><dd>1問として端末内に保存し、教科別一覧へ戻る。保存に失敗したときは内容を保持して再試行できる。</dd></dl></div></article>
+<article><div class="mock" aria-label="教科別一覧画面イメージ"><small>‹ 戻る</small><strong>算数の問題</strong><div class="row"><span class="tile">すべて</span><span class="tile">未クリア</span><span class="tile">クリア</span></div><span class="tile">割合　未クリア ›</span><span class="tile">分数　クリア ›</span><span class="action">＋ 問題を登録</span></div><div><h3>教科別一覧</h3><dl><dt>すべて／未クリア／クリア</dt><dd>表示対象を切り替える。登録日が新しい順。該当なしの場合は空の状態を表示する。</dd><dt>問題行</dt><dd>問題詳細を表示する。</dd><dt>＋ 問題を登録</dt><dd>表示中の教科を選択済みにして登録を始める。</dd></dl></div></article>
+<article><div class="mock" aria-label="問題詳細画面イメージ"><small>‹ 戻る</small><strong>算数・割合</strong><span class="badge">未クリア</span><span class="tile photo">登録した問題画像</span><span class="tile">自分の解答を見る</span><span class="tile">模範解答を見る</span><span class="action">この問題を復習</span><span class="tile">編集　／　削除</span></div><div><h3>問題詳細</h3><dl><dt>問題画像／自分の解答を見る／模範解答を見る</dt><dd>画像を個別に拡大する。模範解答があるときだけ対応ボタンを表示する。</dd><dt>この問題を復習</dt><dd>対応する類題があれば類題を開始する。類題のない教科・単元は元の問題を解き直せる。</dd><dt>編集／削除</dt><dd>教科・単元・メモ・画像を修正する。削除は確認後に関連画像と履歴も消す。</dd></dl></div></article>
+<article><div class="mock" aria-label="週次プリント画面イメージ"><strong>週次プリント</strong><span class="tile">直近7日間 ▾</span><span class="tile">全教科 ▾</span><div class="sheet"><b>復習プリント</b><p>算数　問1　［問題画像］</p><div class="response"></div><p>解答欄</p></div><span class="action">A4 PDFを作る</span><span class="tile">共有・保存　／　印刷</span><span class="tab">ホーム ／ 週次プリント ／ 復習</span></div><div><h3>週次プリント</h3><dl><dt>期間／教科</dt><dd>既定は今日を含む直近7日間・全教科。期間と教科を変更して絞り込める。</dd><dt>A4 PDFを作る</dt><dd>条件に合う問題を教科ごとにまとめ、A4縦のPDFを端末内で生成する。問題画像と記入欄を配置し、登録済みの模範解答は最後のページに掲載する。0件なら作成ボタンを無効にする。</dd><dt>共有・保存／印刷</dt><dd>生成済みPDFをiOSの共有機能へ渡す。保存は「ファイルに保存」、印刷はiOSの印刷メニューで行う。</dd></dl></div></article>
+<article><div class="mock" aria-label="復習画面イメージ"><strong>今日の復習</strong><small>算数・割合</small><span class="tile">1,200円の商品を25%引きで買います。代金はいくらですか？</span><span class="tile">答えを入力　　　　　 円</span><span class="tile">ヒント</span><span class="action">答え合わせ</span><span class="tile">次の問題</span><span class="tab">ホーム ／ 週次プリント ／ 復習</span></div><div><h3>今日の復習</h3><dl><dt>答えを入力／ヒント</dt><dd>算数の類題では答えを数値で入力する。ヒントを開くと、今回の試行にヒント使用を記録する。</dd><dt>答え合わせ</dt><dd>端末内で採点し、正誤と解き方を表示する。元の問題を解き直す場合は本人または保護者が「正解」「もう一度」で記録する。</dd><dt>次の問題</dt><dd>採点後に表示し、未クリアの優先候補へ進む。候補がなければ終了を表示する。</dd></dl></div></article>
+</section>
+<section id="data">
+<h2>端末内に保存するデータ型</h2>
+<p>IndexedDBに構造化データと画像を保存する。文字列の列挙値は下表を正とする。日時はUTCのISO 8601文字列、日付だけを扱う場合は端末の現地日付の <code>YYYY-MM-DD</code> とする。</p>
+<div class="scroll"><table><thead><tr><th scope="col">ストア</th><th scope="col">フィールドと型</th><th scope="col">用途</th></tr></thead><tbody>
+<tr><td><code>problems</code></td><td><code>id: string</code>（UUID、主キー）<br><code>subject: 'math' | 'japanese' | 'science' | 'social' | 'english'</code><br><code>topic: string | null</code><br><code>errorTags: string[]</code><br><code>note: string</code><br><code>status: 'open' | 'cleared'</code><br><code>createdAt, updatedAt, expiresAt: string</code><br><code>clearedAt: string | null</code></td><td>間違い1件。登録日・教科で週次抽出。単元とタグは復習の優先順位に使う。</td></tr>
+<tr><td><code>images</code></td><td><code>id: string</code>（UUID、主キー）<br><code>problemId: string</code><br><code>role: 'question' | 'studentAnswer' | 'officialAnswer'</code><br><code>file: Blob</code>（JPEGまたはPNG）<br><code>width, height: number</code>（整数・px）</td><td>問題、自分の解答、模範解答を別々に保持。同じ問題・役割は各1件。切り抜き後の画像を保存する。</td></tr>
+<tr><td><code>attempts</code></td><td><code>id: string</code>（UUID、主キー）<br><code>problemId: string</code><br><code>mode: 'original' | 'variant'</code><br><code>variantKey: string | null</code><br><code>result: 'correct' | 'incorrect'</code><br><code>usedHint: boolean</code><br><code>answeredAt: string</code><br><code>localDate: string</code></td><td>復習1回分。類題の識別子と解答日の組み合わせでクリア判定に使う。紙で解いた結果は手動記録。</td></tr>
+</tbody></table></div>
+<p class="muted">検索用に問題の <code>subject</code>・<code>createdAt</code>・<code>expiresAt</code> と、画像・履歴の <code>problemId</code> に索引を作る。PDFは生成時に一時保持し、利用者が保存したコピーはアプリの削除処理の対象外とする。</p>
+</section>
+<section id="rules">
+<h2>保存・出題ルール</h2>
+<ul>
+<li><strong>未クリア</strong>は登録日から1年。<strong>クリア済み</strong>はクリア日から1か月。カレンダー上の同日を基準にし、該当日がない月は月末とする。</li>
+<li>起動時・画面復帰時に期限を確認し、期限切れを一覧から除外して、写真と履歴をまとめて削除する。問題・画像の登録や削除は同じIndexedDBトランザクションで処理する。</li>
+<li>直近7日間は端末の現地日付で「6日前の0時から翌日の0時まで」とする。登録日で抽出し、期間内に登録したクリア済み問題も含める。</li>
+<li>初版は5教科の登録・印刷と、元の問題の解き直しを提供する。算数の類題を追加した段階では、未クリア件数や誤答回数の多い単元から出題する。</li>
+<li>算数の類題は出題テンプレートと計算コードで生成し、同じ問題の異なる類題を別々の日にヒントなしで2回正解するとクリアにする。類題のない問題は、別々の日にヒントなしで2回正解と手動記録するとクリアにする。</li>
+<li>AI分析を追加する段階では、誤答の単元・原因タグを端末内処理で提案し、利用者が確認して保存する。対応できない画像や単元は手動入力に戻せる。タグの集計と採点はアプリで行う。</li>
+</ul>
+<p class="note">GitHub Pagesに配置するのはアプリ本体のみ。教材の写真・解答・履歴はアップロードせず端末内に保存する。アプリ本体の初回キャッシュ後、撮影・登録・PDF生成をオフラインで行える構成とする。端末やブラウザのデータ消去に備え、長期利用向けのデータ書き出しは追加候補とする。</p>
+</section>
+</main></body></html>

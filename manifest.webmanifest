@@ -1,0 +1,6 @@
+{
+  "id":"./", "name":"復習ノート", "short_name":"復習ノート",
+  "lang":"ja", "start_url":"./", "scope":"./", "display":"standalone",
+  "theme_color":"#154b3c", "background_color":"#f2f6f1",
+  "icons":[{"src":"./icon.png","sizes":"180x180","type":"image/png"}]
+}
